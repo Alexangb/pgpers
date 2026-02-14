@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ¿Quieres ser mi San Valentín? ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: cambioColor 10s ease infinite;
+            background-size: 400% 400%;
+        }
+
+        @keyframes cambioColor {
+            0% { background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%); }
+            50% { background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%); }
+            100% { background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%); }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(255, 20, 147, 0.3);
+            text-align: center;
+            border: 3px solid white;
+            animation: aparecer 1s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+            color: #ff1493;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px white;
+            animation: latido 1s ease-in-out infinite;
+        }
+
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .corazon-principal {
+            font-size: 80px;
+            animation: flotar 2s ease-in-out infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .mensaje {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #4a4a4a;
+            margin: 30px 0;
+            line-height: 1.6;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+        }
+
+        .opciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: clamp(1.2rem, 5vw, 1.8rem);
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            letter-spacing: 2px;
+            min-width: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-si {
+            background: #ff1493;
+            color: white;
+            box-shadow: 0 5px 0 #b10f6b;
+        }
+
+        .btn-si:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 0 #b10f6b;
+            background: #ff69b4;
+        }
+
+        .btn-si:active {
+            transform: translateY(5px);
+            box-shadow: 0 2px 0 #b10f6b;
+        }
+
+        .btn-no {
+            background: #f0f0f0;
+            color: #666;
+            box-shadow: 0 5px 0 #b3b3b3;
+            transition: all 0.2s ease;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 0 #b3b3b3;
+        }
+
+        .galeria-corazones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            margin: 40px 0;
+            padding: 20px;
+        }
+
+        .corazon-tarjeta {
+            background: white;
+            padding: 20px 10px;
+            border-radius: 20px;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.2);
+            animation: girar 0.5s ease;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .corazon-tarjeta:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: #ff1493;
+            color: white;
+        }
+
+        @keyframes girar {
+            from { transform: rotate(0deg) scale(0); }
+            to { transform: rotate(360deg) scale(1); }
+        }
+
+        .contador-si {
+            color: #ff1493;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #ff1493;
+            font-size: 1rem;
+        }
+
+        /* Modal de celebración */
+        .modal-celebracion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-contenido {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            padding: 40px;
+            border-radius: 40px;
+            text-align: center;
+            color: white;
+            max-width: 90%;
+            width: 500px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: rebotar 0.5s ease;
+        }
+
+        @keyframes rebotar {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .modal-contenido h2 {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            margin-bottom: 20px;
+        }
+
+        .modal-contenido p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .emoji-gigante {
+            font-size: 80px;
+            margin: 20px 0;
+            animation: girar 2s linear infinite;
+        }
+
+        .btn-cerrar {
+            background: white;
+            color: #ff1493;
+            border: none;
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-cerrar:hover {
+            transform: scale(1.1);
+        }
+
+        /* Lluvia de corazones */
+        .lluvia-corazon {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            animation: llover 2s linear forwards;
+            z-index: 999;
+        }
+
+        @keyframes llover {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .btn {
+                min-width: 150px;
+                padding: 12px 25px;
+            }
+            
+            .galeria-corazones {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="corazon-principal">❤️</div>
+        
+        <h1>hola Mirella ¿Quieres ser mi San Valentín?</h1>
+        
+        <div class="mensaje">
+            <p id="fraseMotivadora">Desde que te conocí, mi vida tiene más color...</p>
+            <p style="font-size: 1rem; margin-top: 10px; color: #ff1493;" id="intentosRestantes"></p>
+        </div>
+
+        <div class="opciones">
+            <button class="btn btn-si" onclick="aceptar()" id="btnSi">❤️ ¡SÍ! ❤️</button>
+            <button class="btn btn-no" onclick="rechazar()" id="btnNo">💔 No</button>
+        </div>
+
+        <div class="galeria-corazones" id="galeriaCorazones">
+            <!-- Los corazones se generarán con JavaScript -->
+        </div>
+
+        <div class="contador-si" id="contadorSi">
+            ❤️ 0 corazones dijeron que sí ❤️
+        </div>
+
+        <div class="footer">
+            <p>❤️ Elige con el corazón ❤️</p>
+        </div>
+    </div>
+
+    <!-- Modal de celebración -->
+    <div class="modal-celebracion" id="modalCelebracion">
+        <div class="modal-contenido">
+            <div class="emoji-gigante">💖✨🥰✨💖</div>
+            <h2>¡SABÍA QUE DIRÍAS QUE SÍ!</h2>
+            <p id="mensajeFinal">Eres la persona más especial y hoy quiero celebrarlo contigo</p>
+            <p style="font-size: 1.5rem; margin: 20px 0;">💕 ¡FELIZ SAN VALENTÍN! 💕</p>
+            <button class="btn-cerrar" onclick="cerrarModal()">❤️</button>
+        </div>
+    </div>
+
+    <script>
+        let intentos = 0;
+        const maxIntentos = 7;
+        const frasesMotivadoras = [
+            "Desde que te conocí, mi vida tiene más color...",
+            "Eres la persona más increíble que conozco...",
+            "Cada día pienso en lo afortunado que soy de tenerte...",
+            "Mi persona favorita en el mundo...",
+            "La que hace latir mi corazón más rápido...",
+            "Mi razón para sonreír cada día...",
+            "La dueña de mis pensamientos..."
+        ];
+
+        const frasesCuandoDiceNo = [
+            "¿Estás segura? 🥺",
+            "Pero... ¿y si lo piensas otra vez? 💕",
+            "No me rompas el corazón 💔",
+            "Dale una oportunidad al amor ✨",
+            "¿Y si intentamos? 🌹",
+            "El amor es la respuesta ❤️",
+            "No puedo dejar de pensar en ti 💭",
+            "Eres especial para mí 🌟"
+        ];
+
+        const mensajesFinales = [
+            "Prometo hacerte feliz cada día",
+            "Eres y serás siempre mi persona favorita",
+            "Hoy y siempre, tú y yo",
+            "Mi San Valentín favorito eres tú",
+            "Gracias por hacer realidad mi sueño",
+            "Eres la mejor respuesta que podía recibir"
+        ];
+
+        let botonNo = document.getElementById('btnNo');
+        let botonSi = document.getElementById('btnSi');
+        let fraseElement = document.getElementById('fraseMotivadora');
+        let intentosElement = document.getElementById('intentosRestantes');
+        let contadorElement = document.getElementById('contadorSi');
+        let corazonesAceptados = 0;
+
+        // Generar corazones en la galería
+        function generarCorazones() {
+            const galeria = document.getElementById('galeriaCorazones');
+            const frasesCorazon = [
+                '❤️', '💕', '💖', '💗', '💓', '💘', '💝', '💞',
+                'Amor', 'Tú', 'Yo', '✨', '🌟', '⭐', '💫', '⚡'
+            ];
+            
+            for (let i = 0; i < 16; i++) {
+                const corazon = document.createElement('div');
+                corazon.className = 'corazon-tarjeta';
+                corazon.textContent = frasesCorazon[Math.floor(Math.random() * frasesCorazon.length)];
+                corazon.onclick = function() {
+                    crearLluviaCorazones();
+                    corazonesAceptados++;
+                    contadorElement.innerHTML = `❤️ ${corazonesAceptados} veces tu corazon dijo que sí ❤️`;
+                    this.style.transform = 'scale(1.5)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                };
+                galeria.appendChild(corazon);
+            }
+        }
+
+        // Función para cuando dice NO
+        function rechazar() {
+            intentos++;
+            
+            // Cambiar la frase motivadora
+            fraseElement.textContent = frasesCuandoDiceNo[Math.min(intentos - 1, frasesCuandoDiceNo.length - 1)];
+            
+            // Mostrar intentos restantes
+            let restantes = maxIntentos - intentos;
+            if (restantes > 0) {
+                intentosElement.textContent = `Te quedan ${restantes} intentos ❤️`;
+            } else {
+                intentosElement.textContent = `Última oportunidad... piénsalo bien 💕`;
+            }
+
+            // Hacer más grande el botón SI
+            let tamañoActual = parseInt(window.getComputedStyle(botonSi).fontSize);
+            botonSi.style.fontSize = (tamañoActual + 4) + 'px';
+            botonSi.style.padding = '15px ' + (40 + intentos * 5) + 'px';
+            
+            // Hacer que el botón NO se mueva
+            if (intentos <= maxIntentos) {
+                let randomX = Math.random() * 100 - 50;
+                let randomY = Math.random() * 100 - 50;
+                botonNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                botonNo.style.transition = 'all 0.3s ease';
+            }
+
+            // Crear un corazón triste que vuela
+            crearLluviaCorazones('💔');
+            
+            // Si llega al máximo, desactivar el botón NO
+            if (intentos >= maxIntentos) {
+                botonNo.disabled = true;
+                botonNo.style.opacity = '0.5';
+                botonNo.textContent = '💔 No puedes decir que no 💔';
+                botonNo.style.transform = 'none';
+                fraseElement.textContent = 'El destino ha hablado... ¡TIENES QUE DECIR QUE SÍ! ✨';
+            }
+        }
+
+        // Función para cuando dice SÍ
+        function aceptar() {
+            // Crear lluvia de corazones
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    crearLluviaCorazones('❤️');
+                }, i * 50);
+            }
+
+            // Mostrar modal de celebración
+            const modal = document.getElementById('modalCelebracion');
+            const mensajeFinal = document.getElementById('mensajeFinal');
+            mensajeFinal.textContent = mensajesFinales[Math.floor(Math.random() * mensajesFinales.length)];
+            modal.style.display = 'flex';
+
+            // Deshabilitar botones
+            botonSi.disabled = true;
+            botonNo.disabled = true;
+            
+            // Cambiar el mensaje principal
+            fraseElement.textContent = '¡Sabía que dirías que sí! 💖';
+            intentosElement.textContent = '¡Eres la persona más especial! 💕';
+        }
+
+        // Función para crear lluvia de corazones
+        function crearLluviaCorazones(tipo = '❤️') {
+            const corazon = document.createElement('div');
+            corazon.className = 'lluvia-corazon';
+            corazon.textContent = tipo;
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.animationDuration = Math.random() * 2 + 1 + 's';
+            corazon.style.fontSize = Math.random() * 30 + 10 + 'px';
+            corazon.style.opacity = Math.random();
+            document.body.appendChild(corazon);
+            
+            setTimeout(() => {
+                corazon.remove();
+            }, 3000);
+        }
+
+        // Cerrar modal
+        function cerrarModal() {
+            document.getElementById('modalCelebracion').style.display = 'none';
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            generarCorazones();
+            
+            // Crear corazones flotantes cada cierto tiempo
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    crearLluviaCorazones('❤️');
+                }
+            }, 500);
+        });
+
+        // Prevenir que el botón No se escape en móviles
+        botonNo.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            rechazar();
+        });
+    </script>
+</body>
+</html>
